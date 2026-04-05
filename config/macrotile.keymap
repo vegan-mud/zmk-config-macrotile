@@ -5,16 +5,37 @@
     keymap {
         compatible = "zmk,keymap";
 
-        default_layer {
+        Numpad {
             display-name = "Base";
             bindings = <
-                &kp A &kp B &kp C &kp D
-                &kp E &kp F &kp G &kp H
-                &kp I &kp J &kp K &kp L &kp M
-                &kp N &kp O &kp P &kp Q &kp R
-                &kp S &kp T &kp U &kp V &kp W
+&kp KP_NUMLOCK            &kp KP_DIVIDE    &kp KP_MULTIPLY  &kp DOUBLE_QUOTES
+&kp KP_LEFT_PARENTHESIS   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9
+&kp KP_RIGHT_PARENTHESIS  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6    &kp KP_SUBTRACT
+&kp TAB                   &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3    &kp KP_PLUS
+&tog 1                    &kp KP_NUMBER_0  &kp KP_DOT       &kp KP_ENTER       &kp KP_EQUAL
             >;
-            sensor-bindings = <&inc_dec_kp A B>;
+
+            sensor-bindings = <&inc_dec_kp PG_UP PG_DN>;
+        };
+
+        Gamepad {
+            bindings = <
+&kp ESC    &kp N1    &kp N2    &kp N3
+&kp TAB    &kp Q     &kp W     &kp E
+&kp LCTRL  &kp A     &kp S     &kp D   &kp F
+&kp LSHFT  &kp Z     &kp X     &kp C   &kp V
+&tog 0     &kp LALT  &kp LGUI  &mo 2   &kp SPACE
+            >;
+        };
+
+        Gamepad2 {
+            bindings = <
+&trans     &kp N4  &kp N5  &kp N6
+&kp F1     &kp F2  &kp W   &kp T
+&kp F3     &kp A   &kp S   &kp D   &kp G
+&kp LSHFT  &kp M   &kp N   &kp B   &kp F4
+&trans     &trans  &trans  &trans  &trans
+            >;
         };
     };
 };
